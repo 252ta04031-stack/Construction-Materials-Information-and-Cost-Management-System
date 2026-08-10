@@ -1,0 +1,87 @@
+# Construction Materials Management System
+
+materials = {
+    "Cement": {
+        "property": "High strength and good binding ability",
+        "use": "Concrete, plastering, masonry",
+        "price": 420
+    },
+    "Sand": {
+        "property": "Fine granular material",
+        "use": "Concrete, mortar, plastering",
+        "price": 1800
+    },
+    "Bricks": {
+        "property": "Strong, durable and fire resistant",
+        "use": "Walls and partitions",
+        "price": 10
+    },
+    "Steel": {
+        "property": "High tensile strength",
+        "use": "Reinforcement in buildings and bridges",
+        "price": 65
+    },
+    "Gravel": {
+        "property": "Hard and durable aggregate",
+        "use": "Concrete and road construction",
+        "price": 1500
+    },
+    "Wood": {
+        "property": "Lightweight and easy to work with",
+        "use": "Doors, windows and roofing",
+        "price": 850
+    }
+}
+
+print("=" * 60)
+print("       CONSTRUCTION MATERIALS INFORMATION SYSTEM")
+print("=" * 60)
+
+while True:
+    print("\n1. Display all materials")
+    print("2. Search material")
+    print("3. Calculate total cost")
+    print("4. Exit")
+
+    choice = input("\nEnter your choice: ")
+
+    if choice == "1":
+        print("\nAvailable Construction Materials:")
+        for name, details in materials.items():
+            print(f"\nMaterial: {name}")
+            print(f"Property: {details['property']}")
+            print(f"Uses: {details['use']}")
+            print(f"Estimated Price: ₹{details['price']}")
+
+    elif choice == "2":
+        name = input("Enter material name: ").title()
+
+        if name in materials:
+            details = materials[name]
+            print("\nMaterial Found!")
+            print(f"Name: {name}")
+            print(f"Property: {details['property']}")
+            print(f"Uses: {details['use']}")
+            print(f"Price: ₹{details['price']}")
+        else:
+            print("Material not found.")
+
+    elif choice == "3":
+        name = input("Enter material name: ").title()
+
+        if name in materials:
+            quantity = float(input("Enter quantity: "))
+            total = quantity * materials[name]["price"]
+
+            print(f"\nMaterial: {name}")
+            print(f"Quantity: {quantity}")
+            print(f"Estimated Total Cost: ₹{total:.2f}")
+        else:
+            print("Material not found.")
+
+    elif choice == "4":
+        print("\nThank you for using the system!")
+        break
+
+    else:
+        print("Invalid choice. Please try again.")
